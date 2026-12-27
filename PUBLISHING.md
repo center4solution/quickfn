@@ -1,60 +1,62 @@
 # Publishing quickfn to npm
 
-You do this once, from your own computer, because it uses your npm account.
+New versions are published automatically. When a push to `main` on GitHub contains a version number that isn't on npm yet, [publish.yml](.github/workflows/publish.yml) runs the build, tests and type checks, then publishes it. Any other push publishes nothing.
 
-## 1. One-time setup
+## Release a new version
 
-1. Install Node.js 18 or newer from https://nodejs.org (it includes npm). Check: `node -v` and `npm -v`.
-2. Create a free account at https://www.npmjs.com/signup and verify your email.
-3. Turn on two-factor authentication (npmjs.com → your avatar → Account → Two-Factor Authentication). npm requires it for publishing.
+You need Node.js 18 or newer from https://nodejs.org.
 
-## 2. Check the package
+1. Make your changes and run the checks:
 
-Open a terminal in this folder (the one with `package.json`) and run:
+   ```bash
+   npm test            # should end with "fail 0"
+   npm run test:types  # should print no errors
+   ```
 
-```bash
-npm test            # should end with "fail 0"
-npm run test:types  # should print no errors
-npm pack --dry-run  # lists the 28 files that will be published
-```
-
-Before the first publish, check that the name is still free:
-
-```bash
-npm view quickfn    # "404 Not Found" means it's free
-```
-
-Optional: add your name to `package.json` before publishing:
-
-```json
-"author": "Your Name"
-```
-
-## 3. Publish
-
-```bash
-npm login           # opens the browser to sign in
-npm publish         # runs the tests first, then uploads
-```
-
-When it finishes, the package is live at https://www.npmjs.com/package/quickfn and anyone can run `npm install quickfn`.
-
-## 4. Releasing updates later
-
-1. Change the code and run `npm test`.
-2. Describe the change in `CHANGELOG.md`, then bump the version:
+2. Describe the change in `CHANGELOG.md` under the new version number, then commit everything. Changes that aren't committed won't be in the release.
+3. Bump the version. This also commits it and adds a tag:
    - `npm version patch` for bug fixes (1.0.0 → 1.0.1)
    - `npm version minor` for new functions (1.0.0 → 1.1.0)
    - `npm version major` for breaking changes (1.0.0 → 2.0.0)
-3. Run `npm publish`.
+4. Push to both remotes. The push to GitHub is the one that publishes:
 
-A published version can never be uploaded again with the same number. You can only remove a version within 72 hours (`npm unpublish quickfn@1.0.1`), so always run the tests first.
+   ```bash
+   git push origin main   # GitLab
+   git push github main   # GitHub, publishes to npm
+   ```
+
+5. Check the run at https://github.com/center4solution/quickfn/actions. The new version can take a few minutes to appear at https://www.npmjs.com/package/quickfn.
+
+A published version can never be uploaded again with the same number, even after removing it, so run the tests first.
+
+## How GitHub is allowed to publish
+
+GitHub signs in through npm's trusted publishing, so no password or token is stored. The connection is on npmjs.com under quickfn → Settings → Trusted publishing:
+
+| Field | Value |
+| --- | --- |
+| Organization or user | `center4solution` |
+| Repository | `quickfn` |
+| Workflow filename | `publish.yml` |
+| Allowed actions | `npm publish` |
+
+If you rename the repository or the workflow file, delete the connection and add it again. A new connection expires unless it publishes a version within 2 days.
+
+## Publish by hand
+
+Only needed if GitHub Actions isn't available. Your npm account needs access to the package and two-factor authentication.
+
+```bash
+npm login
+npm publish   # runs the build, tests and type checks first
+```
 
 ## Troubleshooting
 
 | Message | Fix |
 | --- | --- |
-| `403 Forbidden ... You do not have permission to publish "quickfn"` | Someone took the name. Change `"name"` in package.json (for example to `@your-username/quickfn`) and publish with `npm publish --access public`. |
-| `E401 Unable to authenticate` / `need auth` | Run `npm login` again. |
-| `EOTP` / one-time password required | Enter the code from your authenticator app, or run `npm publish --otp=123456`. |
-| `cannot publish over the previously published versions` | Bump the version with `npm version patch` first. |
+| `Git working directory not clean` | Commit your changes first. If everything is committed, run `git add esm types`: on Windows the build changes the line endings of those files. |
+| `npm` is not recognized | Install Node.js, then close VS Code completely and open it again. |
+| `running scripts is disabled on this system` | In PowerShell, use `npm.cmd` instead of `npm`, or use Command Prompt. |
+| The publish run says the version "is already on npm" | Bump the version with `npm version patch` and push again. |
+| The publish run fails with `E401`, `E403`, `E404` or `ENEEDAUTH` | Check the trusted publishing settings above. |
