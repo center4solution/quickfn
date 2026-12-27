@@ -56,8 +56,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/npm-packages9725551/quickfn.git"
+    "url": "git+https://github.com/center4solution/quickfn.git"
   },
-  "homepage": "https://gitlab.com/npm-packages9725551/quickfn#readme",
+  "homepage": "https://github.com/center4solution/quickfn#readme",
   "license": "MIT"
 }
