@@ -1,6 +1,6 @@
 {
   "name": "quickfn",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Short, dependency-free helpers for strings, arrays, objects, numbers, dates and encoding: pad, titleCase, slugify, pluck, groupBy, chunk, formatNumber, formatDate, timeAgo and 150 more.",
   "main": "src/index.js",
   "module": "esm/index.mjs",
