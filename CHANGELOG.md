@@ -61,6 +61,7 @@ Changes made after the four audits of 24 December 2026.
 - `range` and `randomString` fail at once for endless sizes.
 - `soundex` for letters around H and W, `formatBytes(1048575)`, `makeDate` for years below 100, `keyOf` with `NaN`, `hasKey` with `''`.
 - `parseQuery` and `similarity` are much faster on long input.
+- `mergeDeep`, `eachDeep` and `size` with `deep` no longer crash on objects that contain themselves.
 
 ### Added
 

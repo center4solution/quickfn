@@ -2,3 +2,4 @@ node_modules/
 *.tgz
 backup-before-fixes-*/
 .cases.json
+debug.log

@@ -504,7 +504,7 @@ test('group type files list exactly the functions in that group', () => {
   const fs = require('node:fs');
   for (const g of ['string', 'array', 'value', 'date', 'encode']) {
     const types = fs.readFileSync(require.resolve(`../types/${g}.d.ts`), 'utf8');
-    const listed = [.../^export \{\n([^}]*)\}/m.exec(types)[1].matchAll(/\w+/g)].map((m) => m[0]);
+    const listed = [.../^export \{\r?\n([^}]*)\}/m.exec(types)[1].matchAll(/\w+/g)].map((m) => m[0]);
     eq(listed, Object.keys(require(`../src/${g}`)), g);
   }
 });
@@ -947,6 +947,28 @@ test('fix 4.11: Map, Set, Date and bytes from another window', () => {
   eq([q.filter(set, (v) => v > 1), q.unique([map, new Map([['a', 1]])]).length, q.max([date, new Date(-5)]).getTime(), q.formatDate(date, 'Y', { utc: true })], [[2], 1, 0, '1970']);
   assert.throws(() => q.split('abc', pattern), /not a pattern/);
   is(q.isEmpty({ [Symbol.toStringTag]: 'Map', a: 1 }), false);
+});
+
+test('objects that contain themselves', () => {
+  const loop = { a: 1, list: [2] }; loop.self = loop; loop.list.push(loop);
+  is(q.size(loop, { deep: true }), 5);
+  const map = new Map([['a', 1]]); map.set('self', map);
+  const set = new Set([1]); set.add(set);
+  eq([q.size(map, { deep: true }), q.size(set, { deep: true })], [2, 2]);
+  const seen = [];
+  for (const c of [loop, map, set]) q.eachDeep(c, (v) => { seen.push(v); });
+  eq(seen, [1, 2, 1, 1]);
+  const other = { b: 2, self: { c: 3 } }; other.self.up = other;
+  const merged = q.mergeDeep(loop, other);
+  eq([merged.a, merged.b, merged.self.c], [1, 2, 3]);
+  is(merged.self.up, other);
+  is(q.mergeDeep(loop).self, loop);
+  eq(Object.keys(loop), ['a', 'list', 'self']);
+  const shared = { n: 1 }; // used twice, but not a loop
+  is(q.size([shared, shared], { deep: true }), 4);
+  const copy = q.mergeDeep({ x: shared, y: { z: shared } });
+  eq(copy, { x: { n: 1 }, y: { z: { n: 1 } } });
+  assert.notStrictEqual(copy.y.z, shared);
 });
 
 test('every export comes from exactly one group', () => {

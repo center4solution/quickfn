@@ -254,15 +254,24 @@ function merge(...collections) {
   return out;
 }
 
-/** Deep merge of objects: nested plain objects merge, everything else (arrays and class instances too) is replaced by the later value. */
-function mergeDeep(...objects) {
+/**
+ * Deep merge of objects: nested plain objects merge, everything else (arrays and class instances too) is replaced by the later value.
+ * A link from an object back to one it is inside of is kept as it is, not copied.
+ */
+const mergeDeep = (...objects) => mergeAll(objects, new Set());
+/** open: the objects being merged right now, to stop at loops. */
+function mergeAll(objects, open) {
   const out = {};
   for (const obj of objects.map(plain)) {
     if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) continue; // class instances count: their settings must not get lost
+    const inside = open.has(obj); // reached again through a loop: whoever opened it closes it
+    open.add(obj);
     for (const [k, v] of Object.entries(obj)) {
       if (k === '__proto__') continue;
-      out[k] = isPlainObject(v) && isPlainObject(out[k]) ? mergeDeep(out[k], v) : isPlainObject(v) ? mergeDeep(v) : v;
+      if (!isPlainObject(v) || open.has(v)) out[k] = v;
+      else out[k] = mergeAll(isPlainObject(out[k]) ? [out[k], v] : [v], open);
     }
+    if (!inside) open.delete(obj);
   }
   return out;
 }

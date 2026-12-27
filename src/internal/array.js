@@ -11,12 +11,18 @@ const keysOf = (c) => { const arr = plain(c); return Array.isArray(arr) ? arr.ma
 
 // ---------------------------------------------------------------- check & find
 
-function count(arr, mode = COUNT_NORMAL) {
-  arr = plain(arr);
+function count(input, mode = COUNT_NORMAL) {
+  const arr = plain(input);
   assertArray('size', arr);
   if (mode !== COUNT_RECURSIVE) return values(arr).length;
-  const deep = (c) => nestedEntries(c).reduce((n, [, v]) => n + 1 + (hasItems(v) ? deep(v) : 0), 0);
-  return deep(arr);
+  const open = new Set(); // collections being counted: one that contains itself counts as an item, but isn't entered again
+  const deep = (c) => {
+    open.add(c);
+    const n = nestedEntries(c).reduce((total, [, v]) => total + 1 + (hasItems(v) && !open.has(v) ? deep(v) : 0), 0);
+    open.delete(c);
+    return n;
+  };
+  return deep(input);
 }
 
 function in_array(needle, haystack, strict = false) {
@@ -108,11 +114,14 @@ function array_column(rows, column_key, index_key = null) {
 
 // ---------------------------------------------------------------- transform
 
-function array_walk_recursive(arr, callback, arg) {
+/** A collection that contains itself isn't entered again. */
+function array_walk_recursive(arr, callback, arg, open = new Set()) {
+  open.add(arr);
   for (const [k, v] of nestedEntries(arr)) {
-    if (hasItems(v)) array_walk_recursive(v, callback, arg);
-    else callback(v, k, arg);
+    if (!hasItems(v)) callback(v, k, arg);
+    else if (!open.has(v)) array_walk_recursive(v, callback, arg, open);
   }
+  open.delete(arr);
   return true;
 }
 

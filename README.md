@@ -15,7 +15,7 @@ timeAgo(post.createdAt);                 // '5 minutes ago'
 ```
 
 - 150+ functions with short, readable names.
-- No dependencies, under 50 kB.
+- No dependencies. The download is under 50 kB (about 155 kB unpacked, with types and docs).
 - Works in Node.js 16+, and in browsers through a bundler such as Vite or webpack (`md5`, `sha1` and `hash` need Node).
 - Supports `require` and `import`, and includes TypeScript types.
 - Never changes your data: results are new arrays, objects or strings (`each` and `eachDeep` hand back what you gave them).
@@ -198,13 +198,16 @@ Dates can be a `Date`, a millisecond timestamp like `Date.now()`, or a date stri
 | `t` | Days in the month | `31` |
 | `L` | Leap year (1 or 0) | `0` |
 | `Y` / `y` | 4-digit / 2-digit year | `2026` / `26` |
+| `x` / `X` | Year with `+` from 10000 on / always with a sign | `2026` / `+2026` |
 | `H` / `G` | 24-hour with / without leading zero | `09` / `9` |
 | `h` / `g` | 12-hour with / without leading zero | `09` / `9` |
 | `a` / `A` | am/pm / AM/PM | `pm` |
 | `i` / `s` | Minutes / seconds | `07` / `03` |
 | `v` / `u` | Milliseconds / microseconds | `123` / `123000` |
+| `B` | Swatch Internet Time (000–999) | `734` |
 | `e` / `T` | Time zone name / offset | `Asia/Kolkata` / `+05:30` |
 | `O` / `P` | UTC offset | `+0530` / `+05:30` |
+| `p` | Like `P`, but `Z` when the offset is zero | `+05:30` |
 | `Z` | Offset in seconds | `19800` |
 | `I` | Daylight saving time (1 or 0) | `0` |
 | `c` | ISO 8601 | `2026-12-22T22:07:03+05:30` |

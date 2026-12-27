@@ -1,0 +1,8 @@
+test:
+  image: node:$NODE_VERSION
+  parallel:
+    matrix:
+      - NODE_VERSION: ["16", "18", "20", "22", "24"]
+  script:
+    - npm test
+    - npm run test:types
