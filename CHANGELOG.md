@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (not yet published)
+## 1.0.0 (27 December 2026)
 
 Changes made after the four audits of 24 December 2026.
 
