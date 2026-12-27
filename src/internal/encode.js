@@ -32,12 +32,15 @@ function safeDecode(str) {
 function http_build_query(data, numeric_prefix = '', arg_separator = '&', encoding_type = QUERY_RFC1738) {
   const enc = encoding_type === QUERY_RFC3986 ? rawurlencode : urlencode;
   const parts = [];
-  const walk = (value, prefix) => {
-    if (value === null || value === undefined) return;
-    value = plain(value);
+  const open = new Set([data]); // collections being written: a link back to one of them is skipped
+  const walk = (item, prefix) => {
+    if (item === null || item === undefined || open.has(item)) return;
+    const value = plain(item);
     if (isA('Date', value) && Number.isNaN(value.getTime())) return; // an invalid date is a missing value
     if (isCollection(value) || (typeof value === 'object' && isRecord(value))) {
+      open.add(item);
       for (const [k, v] of entries(value)) walk(v, `${prefix}[${k}]`);
+      open.delete(item);
       return;
     }
     const v = value === false ? '0' : isA('Date', value) ? value.toISOString() : toStr(value);

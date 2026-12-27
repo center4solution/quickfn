@@ -971,6 +971,15 @@ test('objects that contain themselves', () => {
   assert.notStrictEqual(copy.y.z, shared);
 });
 
+test('toQueryString skips links back to an outer object', () => {
+  const loop = { a: 1, list: [2], in: {} }; loop.self = loop; loop.list.push(loop.list); loop.in.up = loop;
+  is(decodeURIComponent(q.toQueryString(loop)), 'a=1&list[0]=2');
+  const map = new Map([['a', 1]]); map.set('self', map);
+  is(decodeURIComponent(q.toQueryString({ map })), 'map[a]=1');
+  const shared = { n: 1 }; // used twice, but not a loop
+  is(decodeURIComponent(q.toQueryString({ x: shared, y: shared })), 'x[n]=1&y[n]=1');
+});
+
 test('every export comes from exactly one group', () => {
   const groups = ['string', 'array', 'value', 'date', 'encode'].map((g) => require(`../src/${g}`));
   for (const name of Object.keys(q)) is(groups.filter((g) => name in g).length, 1, name);

@@ -17,7 +17,7 @@ const isJson = (text) => E.json_validate(text);
 
 // ---------------------------------------------------------------- URLs & query strings
 
-/** toQueryString({ a: 1, tags: ["x", "y"], user: { name: "Bo" } }) → "a=1&tags%5B0%5D=x&tags%5B1%5D=y&user%5Bname%5D=Bo". null/undefined are skipped. */
+/** toQueryString({ a: 1, tags: ["x", "y"], user: { name: "Bo" } }) → "a=1&tags%5B0%5D=x&tags%5B1%5D=y&user%5Bname%5D=Bo". null, undefined and links back to an outer object are skipped. */
 const toQueryString = (data) => E.http_build_query(data, '', '&', E.QUERY_RFC3986);
 /** parseQuery("a=1&tags[]=x&tags[]=y&user[name]=Bo") → { a: "1", tags: ["x", "y"], user: { name: "Bo" } } */
 const parseQuery = (query) => E.parse_str(query);

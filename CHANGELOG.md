@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 (27 December 2026)
+
+### Fixed
+
+- `toQueryString` no longer crashes on data that contains itself. It skips the link back, like `null`.
+
+## 1.0.1 (27 December 2026)
+
+No code changes. First version published automatically from GitHub.
+
 ## 1.0.0 (27 December 2026)
 
 Changes made after the four audits of 24 December 2026.
