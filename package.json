@@ -1,17 +1,41 @@
 {
   "name": "quickfn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Short, dependency-free helpers for strings, arrays, objects, numbers, dates and encoding: pad, titleCase, slugify, pluck, groupBy, chunk, formatNumber, formatDate, timeAgo and 150 more.",
   "main": "src/index.js",
   "module": "esm/index.mjs",
   "types": "index.d.ts",
   "exports": {
-    ".": { "types": "./index.d.ts", "import": "./esm/index.mjs", "require": "./src/index.js" },
-    "./string": { "types": "./types/string.d.ts", "import": "./esm/string.mjs", "require": "./src/string.js" },
-    "./array": { "types": "./types/array.d.ts", "import": "./esm/array.mjs", "require": "./src/array.js" },
-    "./value": { "types": "./types/value.d.ts", "import": "./esm/value.mjs", "require": "./src/value.js" },
-    "./date": { "types": "./types/date.d.ts", "import": "./esm/date.mjs", "require": "./src/date.js" },
-    "./encode": { "types": "./types/encode.d.ts", "import": "./esm/encode.mjs", "require": "./src/encode.js" },
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./esm/index.mjs",
+      "require": "./src/index.js"
+    },
+    "./string": {
+      "types": "./types/string.d.ts",
+      "import": "./esm/string.mjs",
+      "require": "./src/string.js"
+    },
+    "./array": {
+      "types": "./types/array.d.ts",
+      "import": "./esm/array.mjs",
+      "require": "./src/array.js"
+    },
+    "./value": {
+      "types": "./types/value.d.ts",
+      "import": "./esm/value.mjs",
+      "require": "./src/value.js"
+    },
+    "./date": {
+      "types": "./types/date.d.ts",
+      "import": "./esm/date.mjs",
+      "require": "./src/date.js"
+    },
+    "./encode": {
+      "types": "./types/encode.d.ts",
+      "import": "./esm/encode.mjs",
+      "require": "./src/encode.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": false,
