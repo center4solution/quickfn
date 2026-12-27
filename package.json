@@ -1,0 +1,63 @@
+{
+  "name": "quickfn",
+  "version": "1.0.0",
+  "description": "Short, dependency-free helpers for strings, arrays, objects, numbers, dates and encoding: pad, titleCase, slugify, pluck, groupBy, chunk, formatNumber, formatDate, timeAgo and 150 more.",
+  "main": "src/index.js",
+  "module": "esm/index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./esm/index.mjs", "require": "./src/index.js" },
+    "./string": { "types": "./types/string.d.ts", "import": "./esm/string.mjs", "require": "./src/string.js" },
+    "./array": { "types": "./types/array.d.ts", "import": "./esm/array.mjs", "require": "./src/array.js" },
+    "./value": { "types": "./types/value.d.ts", "import": "./esm/value.mjs", "require": "./src/value.js" },
+    "./date": { "types": "./types/date.d.ts", "import": "./esm/date.mjs", "require": "./src/date.js" },
+    "./encode": { "types": "./types/encode.d.ts", "import": "./esm/encode.mjs", "require": "./src/encode.js" },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "browser": {
+    "crypto": false
+  },
+  "files": [
+    "src",
+    "esm",
+    "types",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/api.test.js test/reference.test.js test/esm.test.mjs",
+    "test:types": "npx -y -p typescript@5 tsc --noEmit --strict --target es2020 index.d.ts test/types-check.ts",
+    "build": "node scripts/build-esm.js",
+    "prepublishOnly": "npm run build && npm test && npm run test:types"
+  },
+  "keywords": [
+    "utils",
+    "utilities",
+    "helpers",
+    "string",
+    "array",
+    "object",
+    "collection",
+    "slugify",
+    "titlecase",
+    "pluck",
+    "groupby",
+    "chunk",
+    "format-number",
+    "format-date",
+    "time-ago",
+    "lightweight"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/npm-packages9725551/quickfn.git"
+  },
+  "homepage": "https://gitlab.com/npm-packages9725551/quickfn#readme",
+  "license": "MIT"
+}
