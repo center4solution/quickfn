@@ -251,6 +251,10 @@ npm test             # about 330 tests
 npm run test:types   # checks the TypeScript types
 ```
 
+## Security
+
+To report a security problem privately, see [SECURITY.md](https://github.com/center4solution/quickfn/blob/main/SECURITY.md).
+
 ## License
 
 MIT

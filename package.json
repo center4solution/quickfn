@@ -1,6 +1,6 @@
 {
   "name": "quickfn",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Short, dependency-free helpers for strings, arrays, objects, numbers, dates and encoding: pad, titleCase, slugify, pluck, groupBy, chunk, formatNumber, formatDate, timeAgo and 150 more.",
   "main": "src/index.js",
   "module": "esm/index.mjs",
@@ -49,6 +49,7 @@
     "index.d.ts",
     "README.md",
     "CHANGELOG.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "scripts": {
@@ -83,5 +84,6 @@
     "url": "git+https://github.com/center4solution/quickfn.git"
   },
   "homepage": "https://github.com/center4solution/quickfn#readme",
+  "author": "Center4Solution (https://www.center4solution.com/)",
   "license": "MIT"
 }

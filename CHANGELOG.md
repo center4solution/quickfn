@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (28 December 2026)
+
+No code changes. Adds the author and a security policy (`SECURITY.md`).
+
 ## 1.0.2 (27 December 2026)
 
 ### Fixed
